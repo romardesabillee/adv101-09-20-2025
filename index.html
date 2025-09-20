@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Select File <input type="file" id="file" onchange="fileChange(event)" />
+
+    <script>
+        const fileElement = document.getElementById("file");
+
+        function readTextFile(file) {
+            const promise = new Promise((resolve, reject) => {
+                let reader = new FileReader();
+                reader.readAsText(file);
+
+                reader.onload = function() {
+                    resolve(reader.result);
+                };
+            });
+            return promise;
+        }
+
+        function fileChange(event) {
+            const file = event.target.files[0];
+
+            readTextFile(file).then((result) => {
+                console.log(result)
+            });
+        }
+    </script>
+</body>
+</html>
